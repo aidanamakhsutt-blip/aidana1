@@ -1,11 +1,12 @@
 """Веб-сервис: сдадут ли квартиру за 14 дней. Запуск: uv run uvicorn app.main:app"""
 from fastapi import FastAPI
 
+from app.config import settings                     # новая строка среди импортов
 from app.predictor import RentalPredictor     # готовый класс из шага 2
 from app.schemas import RentalRequest         # схема из шага 4
 
 app = FastAPI(title="Аренда в Астане: сдадут ли за 14 дней")
-predictor = RentalPredictor("models/model.joblib")   # модель загружается один раз
+predictor = RentalPredictor(settings.model_path)    # было: RentalPredictor("models/model.joblib")
 
 
 @app.get("/health")
